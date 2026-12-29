@@ -50,7 +50,8 @@ jobs:
           combine: true
           sdk: v4.10.2
           cli: v3.7.1
-          bindings: RayDeeUx/bindings
+          bindings-url: "https://codeberg.org"
+          bindings: RayDeeUx/geode-sdk-bindings
           bindings-ref: "e8ed05ff2bc9ed6b80816c75a884da0fa5f19ec7"
           configure-args: '-DSKIP_BUILDING_CODEGEN=OFF'
           target: ${{ matrix.config.target }}
