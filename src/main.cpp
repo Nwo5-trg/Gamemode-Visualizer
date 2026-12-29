@@ -23,7 +23,7 @@ class $modify(UwUPauseLayer, PauseLayer) {
 
     void onVisualizeGamemodes(CCObject* sender) {
         Variables::updateSettings();
-        if (!PlayLayer::get() || PlayLayer::get()->m_level || !Variables::enabled) return;
+        if (!PlayLayer::get() || !PlayLayer::get()->m_level || !Variables::enabled) return;
         GamemodeVisualizerPopup::create(PlayLayer::get()->m_level)->show();
     }
 };
