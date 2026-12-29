@@ -38,6 +38,8 @@ jobs:
         with:
           sdk: v4.10.2
           cli: v3.7.1
+          bindings: RayDeeUx/bindings
+          bindings-ref: "e2098e81b397ca9138de80c49336d1e1f507f647"
           combine: true
           target: ${{ matrix.config.target }}
 
