@@ -36,6 +36,7 @@ jobs:
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
+          bindings-ref: 02f5440986ba0eb596ee927bfc1a38f7e0a96959 # geode v4 compatibility
           combine: true
           target: ${{ matrix.config.target }}
 
