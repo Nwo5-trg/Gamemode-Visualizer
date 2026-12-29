@@ -38,7 +38,6 @@ jobs:
         with:
           sdk: v4.10.0
           cli: v3.7.1
-          bindings-ref: 4cf2d8a6ddb6f203da74ca7462c77d652c88ee10 # geode v4 compatibility
           combine: true
           target: ${{ matrix.config.target }}
 
