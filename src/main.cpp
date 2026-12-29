@@ -1,10 +1,32 @@
-#include <Geode/Geode.hpp>
 #include <Geode/modify/EditLevelLayer.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
+#include <Geode/modify/PauseLayer.hpp>
 #include "GamemodeVisualizerPopup.hpp"
 #include "Variables.hpp"
 
 using namespace geode::prelude;
+
+class $modify(UwUPauseLayer, PauseLayer) {
+    void customSetup() {
+        PauseLayer::customSetup();Variables::updateSettings();
+        if (!PlayLayer::get() || !PlayLayer::get()->m_level || PlayLayer::get()->m_level->isPlatformer() || !Variables::enabled) return;
+        if (auto menu = this->getChildByID("left-button-menu")) {
+            auto button = CCMenuItemSpriteExtra::create(
+                CircleButtonSprite::create(CCSprite::create("button.png"_spr), 
+                CircleBaseColor::Green, CircleBaseSize::Tiny), 
+                this, menu_selector(UwUPauseLayer::onVisualizeGamemodes)
+            );
+            menu->addChild(button);
+            menu->updateLayout();
+        }
+    }
+
+    void onVisualizeGamemodes(CCObject* sender) {
+        Variables::updateSettings();
+        if (!PlayLayer::get() || PlayLayer::get()->m_level || !Variables::enabled) return;
+        GamemodeVisualizerPopup::create(PlayLayer::get()->m_level)->show();
+    }
+};
 
 class $modify(UwUInfoLayer, LevelInfoLayer) {
     bool init(GJGameLevel* level, bool challenge) {
@@ -24,6 +46,8 @@ class $modify(UwUInfoLayer, LevelInfoLayer) {
     }
 
     void onVisualizeGamemodes(CCObject* sender) {
+        Variables::updateSettings();
+        if (!Variables::enabled) return;
         GamemodeVisualizerPopup::create(m_level)->show();
     }
 };
@@ -47,6 +71,7 @@ class $modify(EditUwULayer, EditLevelLayer) {
 
     void onVisualizeGamemodes(CCObject* sender) {
         Variables::updateSettings();
+        if (!Variables::enabled) return;
         GamemodeVisualizerPopup::create(m_level)->show();
     }
 };

@@ -1,14 +1,14 @@
 {
-	"geode": "4.5.0",
+	"geode": "4.10.0",
 	"gd": {
 		"win": "2.2074",
-		"android": "2.2074",
 		"mac": "2.2074",
-		"ios": "2.2074"
+		"ios": "2.2074",
+		"android": "2.2074"
 	},
 	"id": "nwo5.gamemode_visualizer",
 	"name": "Gamemode Visualizer",
-	"version": "v1.1.0",
+	"version": "v1.1.1",
 	"developers": [
 		"Nwo5",
 		"RayDeeUx"

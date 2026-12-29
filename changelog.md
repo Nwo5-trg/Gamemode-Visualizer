@@ -1,3 +1,6 @@
+## v1.1.1
+- **Added** pause menu button (ery)
+
 ## v1.1.0
 - **Added** speed visualizations (ery)
 - **Added** mini and dual visualizations
