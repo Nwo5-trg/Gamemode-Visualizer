@@ -2,9 +2,6 @@ name: Build Geode Mod
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - "**"
 
 jobs:
   build:
@@ -39,6 +36,11 @@ jobs:
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
+          sdk: v4.10.2
+          cli: v3.7.1
+          configure-args: '-DSKIP_BUILDING_CODEGEN=OFF'
+          bindings: RayDeeUx/bindings
+          bindings-ref: "e8ed05ff2bc9ed6b80816c75a884da0fa5f19ec7"
           combine: true
           target: ${{ matrix.config.target }}
 

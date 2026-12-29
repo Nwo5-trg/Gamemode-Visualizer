@@ -1,0 +1,44 @@
+name: Build Geode Mod (macOS only)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+        - name: macOS
+          os: macos-latest
+
+    name: ${{ matrix.config.name }}
+    runs-on: ${{ matrix.config.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: v4.10.2
+          cli: v3.7.1
+          configure-args: '-DSKIP_BUILDING_CODEGEN=OFF'
+          bindings: RayDeeUx/bindings
+          bindings-ref: "e8ed05ff2bc9ed6b80816c75a884da0fa5f19ec7"
+          combine: true
+          target: ${{ matrix.config.target }}
+
+  package:
+    name: Package builds
+    runs-on: ubuntu-latest
+    needs: ['build']
+
+    steps:
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Build Output
+          path: ${{ steps.build.outputs.build-output }}

@@ -46,7 +46,7 @@ std::vector<std::vector<DrawSegmentStruct>> createDrawSegmentsFrom(GJGameLevel* 
             sizeStructs.insert({pos.x, {sizePortalIDMap.at(id), pos}});
         } else if (dualPortalIDMap.contains(id)) {
             sizeStructs.insert({pos.x, {dualPortalIDMap.at(id), pos}});
-        }  else if (! hasIncompatibleObjects && incompatibleObjects.contains(id)) hasIncompatibleObjects = true;
+        }  else if (!hasIncompatibleObjects && incompatibleObjects.contains(id)) hasIncompatibleObjects = true;
         else if (Variables::tryHandleEndTrigger && !hasEndTrigger && id == 3600) {
             hasEndTrigger = true;
             endTriggerPos = pos.x;

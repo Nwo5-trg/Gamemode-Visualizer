@@ -1,3 +1,15 @@
+## v1.1.4
+- **Properly fix** the crash caused by attempting to run the popup on main levels or levels with empty level strings
+
+## v1.1.3
+- *[not applicable to this version]*
+
+## v1.1.2
+- *[not applicable to this version]*
+
+## v1.1.1
+- **Added** pause menu button (ery)
+
 ## v1.1.0
 - **Added** speed visualizations (ery)
 - **Added** mini and dual visualizations
